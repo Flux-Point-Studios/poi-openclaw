@@ -1,0 +1,53 @@
+# PoI OpenClaw Recorder Configuration
+# See https://docs.fluxpointstudios.com/proof-of-inference/poi-openclaw
+
+# Path to OpenClaw root directory (where sessions/history folders are)
+openclawRoot: ~/.openclaw
+
+# Subdirectories to scan for JSONL session logs
+sessionDirs:
+  - sessions
+  - history
+
+# Output directory for bundles, manifests, and receipts
+outDir: ~/.openclaw/poi
+
+# Redaction settings
+redaction:
+  # hash_only: Only store content hashes (safest, default)
+  # store_text: Store full text (with secret patterns still hashed)
+  mode: hash_only
+
+  # Patterns that are always hashed even in store_text mode
+  # secretRegexes:
+  #   - "AKIA[0-9A-Z]{16}"
+  #   - "-----BEGIN(.*?)PRIVATE KEY-----"
+  #   - "sk-[A-Za-z0-9]{20,}"
+
+# Anchoring configuration
+anchor:
+  enabled: true
+  baseUrl: https://api-v3.fluxpointstudios.com
+
+  # partner_key: Use X-Partner header (enterprise customers)
+  # x402: Use payment protocol (coming in v1.1)
+  mode: partner_key
+
+  # Environment variable containing the partner key
+  partnerKeyEnv: POI_PARTNER_KEY
+
+  # Budget limits (for x402 mode)
+  budget:
+    maxPerRequestLovelace: "5000000"
+    maxPerDayLovelace: "50000000"
+
+# Scheduling
+schedule:
+  # How often to anchor bundles (in minutes)
+  anchorEveryMinutes: 1440  # Once per day
+
+  # Random jitter to avoid thundering herd
+  jitterSeconds: 180
+
+  # How often to scan for new log entries (in seconds)
+  scanEverySeconds: 10

@@ -1,0 +1,15 @@
+{
+  "name": "poi-openclaw-monorepo",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.4"
+  }
+}

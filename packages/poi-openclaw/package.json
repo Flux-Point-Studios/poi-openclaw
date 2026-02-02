@@ -1,0 +1,18 @@
+{
+  "name": "@fluxpointstudios/poi-openclaw",
+  "version": "0.3.0",
+  "type": "module",
+  "bin": {
+    "poi-openclaw": "dist/main.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "node -e \"process.exit(0)\"",
+    "test": "node -e \"process.exit(0)\""
+  },
+  "dependencies": {
+    "@fluxpointstudios/poi-sdk-recorder-openclaw": "^0.1.0",
+    "commander": "^12.1.0",
+    "yaml": "^2.5.0"
+  }
+}
